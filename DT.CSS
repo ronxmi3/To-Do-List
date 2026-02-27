@@ -1,0 +1,114 @@
+body {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bitcount Single", sans-serif;
+    margin: 0;
+    min-height: 100vh; /* Ensures it centers vertically on all screens */
+    transition: 0.8s ease-in;
+}
+
+.Outline {
+    color: black;
+    width: 90%;          /* Uses percentage for fluid width */
+    max-width: 600px;    /* Keeps it from getting too big on laptop */
+    min-height: 500px;   /* Allow it to grow if tasks are added */
+    background-color: white;
+    margin: 20px auto;   /* Balanced margin for mobile */
+    border-radius: 15px;
+    box-shadow: 0 0 10px white;
+    padding-bottom: 20px;
+}
+
+.Header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(24px, 5vw, 35px); /* Fluid font size */
+}
+
+.TaskGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Use fractions instead of fixed pixels */
+    row-gap: 20px;
+    column-gap: 15px;
+    padding: 0 15px;
+}
+
+.Bubble1 {
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    overflow: hidden; /* Keeps content inside */
+}
+
+.Title {
+    display: flex;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Updated ETL to fit mobile better */
+.ETL {
+    font-size: 11px;
+    display: grid;
+    grid-template-columns: 1fr auto; 
+    align-items: center;
+}
+
+.ETL p {
+    margin: 5px 0;
+}
+
+.CBX {
+    width: 16px;
+    height: 16px;
+}
+
+.Inputs {
+    display: flex;
+    gap: 5px;
+    justify-content: space-between;
+}
+
+.Event {
+    flex: 2; /* Takes up more space */
+    min-width: 0; /* Prevents input from breaking flexbox */
+}
+
+.time {
+    flex: 1;
+    min-width: 0;
+}
+.time-to-end {
+    flex: 1;
+    min-width: 0;
+}
+
+.tick {
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+
+/* --- THE MOBILE FIX --- */
+@media screen and (max-width: 550px) {
+    .TaskGrid {
+        grid-template-columns: 1fr; /* Stacks boxes on top of each other */
+    }
+    
+    .Outline {
+        margin-top: 20px;
+        width: 95%;
+    }
+}
